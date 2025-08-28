@@ -1,0 +1,244 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+body {
+    background: linear-gradient(-45deg, #74ebd5, #ACB6E5, #ffecd2, #fcb69f);
+    background-size: 400% 400%;
+    min-height: 100vh;
+    padding: 40px;
+    color: #333;
+}
+.container {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 18px;
+    max-width: 900px;
+    margin: auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2), 0 0 40px rgba(52, 152, 219, 0.4);
+    
+}
+.profile {
+text-align: center;
+margin-bottom: 30px;
+}
+.profile img {
+    display: block;
+    margin: 0 auto 15px auto;
+}
+h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 25px;
+    color: #2c3e50;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+h3 {
+    margin-top: 25px;
+    margin-bottom: 12px;
+    color: #34495e;
+    border-left: 5px solid #3498db;
+    padding-left: 10px;
+}
+.user-header{
+    border-left: none;
+}
+img {
+    border-radius: 50%;
+    border: 3px solid #3498db;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+strong {
+    color: #2c3e50;
+}
+a {
+    color: #3498db;
+    text-decoration: none;
+    transition: 0.3s;
+}
+a:hover {
+    color: #1abc9c;
+    text-decoration: underline;
+}
+p {
+    background: #ffffff;
+    padding: 12px 15px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    font-weight: 500;
+}
+ul {
+    list-style: none;
+    padding: 0;
+}
+ul li {
+    background: #ecf0f1;
+    margin: 6px 0;
+    padding: 12px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+ul li:hover {
+    background: #d6eaf8;
+    transform: translateX(5px);
+}
+/* Repositories */
+ul li a {
+    font-weight: bold;
+}
+.repo-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 12px 15px;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+/* Repo header clickable area */
+.repo-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+.repo-header h4 {
+    margin: 0;
+
+    font-weight: bold;
+}
+.repo-header a {
+    text-decoration: none;
+    color: #2c3e50;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.repo-header a:hover {
+    color: #4CAF50;
+}
+
+/* Hide details initially */
+.repo-details {
+    display: none;
+    margin-top: 10px;
+    padding-left: 10px;
+    border-left: 3px solid #4CAF50;
+    font-size: 14px;
+    color: #555;
+}
+/* Toggle icon */
+.toggle-icon {
+    font-size: 20px;
+    font-weight: bold;
+    color: #4CAF50;
+}
+/* Buttons */
+a[href*="export_pdf"], 
+a[href*="home"] {
+    display: inline-block;
+    background: linear-gradient(45deg, #3498db, #1abc9c);
+    color: white !important;
+    padding: 12px 22px;
+    margin: 12px 8px 0 0;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.4s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    position: relative;
+    overflow: hidden;
+}
+a[href*="export_pdf"]:hover, 
+a[href*="home"]:hover {
+    background: linear-gradient(45deg, #1abc9c, #3498db);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(26, 188, 156, 0.6);
+}
+button.btn {
+    background: linear-gradient(45deg, #3498db, #1abc9c);
+    color: white;
+    padding: 12px 22px;
+    margin: 12px 8px 0 0;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.4s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+/* AI Insights Card */
+.insights-card {
+    /* background: linear-gradient(135deg, #fdfbfb, #ebedee); */
+    background-color: rgb(96, 90, 98);
+    border-radius: 18px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    padding: 25px;
+    margin-top: 30px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+/* Hover animation */
+.insights-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+}
+/* Heading Style */
+.insights-card h2 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 18px;
+    border-left: 6px solid #4CAF50;
+    padding-left: 12px;
+    background: linear-gradient(90deg, #4CAF50, #2ecc71);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+/* Insights text */
+.insights-section {
+    line-height: 1.7;
+    font-size: 16px;
+    color: #444;
+}
+/* Sub-headings inside insights */
+.insights-section h3 {
+    color: #2c3e50;
+    font-size: 18px;
+    margin-top: 18px;
+    margin-bottom: 10px;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 5px;
+}
+/* Lists inside insights */
+.insights-section ul {
+    margin: 0;
+    padding-left: 22px;
+}
+.insights-section ul li {
+    margin-bottom: 8px;
+    position: relative;
+    padding-left: 8px;
+}
+.insights-section ul li::before {
+    content: "✔";
+    position: absolute;
+    left: -18px;
+    color: #4CAF50;
+    font-weight: bold;
+}
+/* Smooth fade-in effect */
+.insights-card {
+    animation: fadeIn 0.6s ease-in-out;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+
+

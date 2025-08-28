@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Analysis Result</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{% static 'css/result.css' %}">
+</head>
+<body>
+    <h2>📊 GitHub Analysis Result</h2>
+    <div class="container">
+        <!-- User Profile -->
+        <div class="profile">
+            <h3 class="user-header">User Profile</h3>
+            <img src="{{ profile.avatar_url }}" alt="Avatar" width="100"><br>
+            <strong>Name:</strong> {{ profile.name }} <br>
+            <strong>Username:</strong> {{ profile.login }} <br>
+            <strong>Followers:</strong> {{ profile.followers }} |
+            <strong>Following:</strong> {{ profile.following }} <br>
+            <strong>Public Repos:</strong> {{ total_repos }} <br>
+            <a href="{{ profile.html_url }}" target="_blank">🔗 Visit GitHub Profile</a>
+        </div>
+        <hr>
+        <!-- Stats -->
+        <h3>Repo Stats</h3>
+        <p><strong>Total Stars:</strong> {{ total_stars }}</p>
+        <p><strong>Total Forks:</strong> {{ total_forks }}</p>
+        <!-- Repositories -->
+        <h3>Repositories</h3>
+        <div class="repo-list">
+            {% for repo in repos %}
+                <div class="repo-card">
+                    <!-- Repo Header (toggle button) -->
+                    <div class="repo-header" onclick="toggleRepoDetails('{{ repo.name }}')">
+                        <h4>
+                            <a href="{{ repo.html_url }}" target="_blank">{{ repo.name }}</a>
+                        </h4>
+                        <span class="toggle-icon" id="icon-{{ repo.name }}">➕</span>
+                    </div>
+
+                    <!-- Collapsible Content -->
+                    <div class="repo-details" id="details-{{ repo.name }}">
+                        <p>{{ repo.description|default:"No description available" }}</p>
+                        <p><strong>Language:</strong> {{ repo.language }}</p>
+                        <p><strong>⭐ Stars:</strong> {{ repo.stargazers_count }} |
+                            <strong>🍴 Forks:</strong> {{ repo.forks_count }} |
+                            <strong>👀 Watchers:</strong> {{ repo.watchers }} |
+                            <strong>🐞 Issues:</strong> {{ repo.open_issues }}</p>
+                        <p><strong>📅 Updated:</strong> {{ repo.updated_at|date:"M d, Y" }}</p>
+                        <p><strong>📜 License:</strong> {{ repo.license }}</p>
+                    </div>
+                </div>
+            {% empty %}
+                <p>No repositories found</p>
+            {% endfor %}
+        </div>
+        <!-- Languages -->
+        <h3>Languages Used</h3>
+        <ul>
+            {% for lang, count in languages.items %}
+                <li>{{ lang }} : {{ count }}</li>
+            {% empty %}
+                <li>No languages detected</li>
+            {% endfor %}
+        </ul>
+        <!-- pie chart visualization-->
+        <hr>
+        <h3>🍰 Top Languages</h3>
+        <div style="width:250px; height:250px; margin:auto;">
+            <canvas id="languagesChart"></canvas>
+        </div>
+        <br>
+        <!-- AI Insights -->
+        <div class="insights-card">
+            <h2>🤖 AI Insights</h2>
+            <!-- <h2>Analysis Report</h2> -->
+            {% if ai_insights %}
+                <div class="insights-section">
+                    {{ ai_insights|linebreaks }}
+                </div>
+            {% else %}
+                <p>No AI insights available</p>
+            {% endif %}
+        </div>
+        <!-- Download -->
+        <br>
+        <form action="{% url 'export_pdf' %}" method="get" style="display:inline;">
+            <button type="submit" class="btn">📥 Download PDF Report</button>
+        </form>
+        <!-- Back -->
+        <form action="{% url 'home' %}" method="get" style="display:inline;">
+            <button type="submit" class="btn">⬅ Back</button>
+        </form>
+    </div>
+
+    <!-- Script tag -->
+    <script>
+    // Data injected from Django
+    const langLabels = JSON.parse('{{ lang_labels|escapejs }}');
+    const langData = JSON.parse('{{ lang_counts|escapejs }}');
+    // Limit to top 5
+    const topLangs = langLabels.slice(0, 5);
+    const topCounts = langData.slice(0, 5);
+    new Chart(document.getElementById('languagesChart'), {
+        type: 'pie',
+        data: {
+            labels: topLangs,
+            datasets: [{
+                label: 'Top Languages',
+                data: topCounts,
+                backgroundColor: [
+                    '#FF6384', '#36A2EB', '#FFCE56',
+                    '#4BC0C0', '#9966FF'
+                ]
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'bottom' }
+            }
+        }
+    });
+    //Repo Toggle 
+    function toggleRepoDetails(repoName) {
+        const details = document.getElementById("details-" + repoName);
+        const icon = document.getElementById("icon-" + repoName);
+        if (details.style.display === "block") {
+            details.style.display = "none";
+            icon.textContent = "➕"; // collapsed
+        } else {
+            details.style.display = "block";
+            icon.textContent = "➖"; // expanded
+        }
+    }
+    </script>
+</body>
+</html>
